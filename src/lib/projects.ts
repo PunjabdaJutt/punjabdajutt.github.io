@@ -57,11 +57,20 @@ export const projects: Project[] = [
       fit: "contain",
     },
     problem:
-      "In charge of foundational robot-learning work on the University of Groningen's Unitree G1, building its entire software and safety stack from the ground up — a ROS 2 integration, a Python Unitree SDK layer, and the safety systems guarding the hardware — starting from nothing but the robot's base position-PID joint control, and developing demos for company visits. For the thesis: a novel passivity-based control stack that replaces that baseline control on the hand, giving the G1 a grasp controller with a proven safety guarantee instead of just tuned gains, carried from simulation onto the real hand for picking up objects.",
+      "In charge of foundational robot-learning work on the University of Groningen's Unitree G1, building its entire software and safety stack from the ground up — a ROS 2 integration, a Python Unitree SDK layer, and the safety systems guarding the hardware — starting from nothing but the robot's base position-PID joint control, and developing demos for company visits. For the thesis: humanoid hands need to grasp objects of unknown shape safely — bounding interaction energy, not just tracking a reference position — and classical PID control carries no such energy-based guarantee. The task was to design a Port-Hamiltonian (PH) control architecture, where energy storage, dissipation, and power exchange are explicit in the controller's structure so that passivity (a formal stability/safety property) follows automatically, for the G1's underactuated Inspire hand and right arm — and to validate it on real hardware, not just in simulation.",
     approach: [
       {
-        heading: "Control and theory",
-        body: "Port-Hamiltonian model of the 5-finger Inspire hand plus object. IDA-PBC energy shaping (gravity-compensated PID with integral action). A passivity proof shows the shaped Hamiltonian is a Lyapunov function. An admittance layer compensates for the real hand having no torque input.",
+        heading: "Modeling",
+        body: "Parsed the G1's own URDF into a full kinematic tree to get forward kinematics and gravity terms consistent with Port-Hamiltonian multibody theory. Problem: the hand's 24 joints are mechanically coupled (mimic linkages) down to 12 independently actuated ones. Solved by treating the mimic coupling as an ideal workless constraint and deriving a reduced dynamic model directly from it, rather than hand-modeling an equivalent simplified hand.",
+      },
+      {
+        heading: "Control design",
+        body: "Designed a passivity-based law that switches between a position/impedance mode (gravity compensation plus virtual spring and damping) for free-space reaching, and a force-regulating mode once contact is detected (regulating toward a desired contact torque via a virtual spring-to-torque mapping). Proved both modes passive via Lyapunov-style energy arguments, extending a known force-impedance approach to this underactuated, mimic-coupled hand. Also designed and proved passive an integral-action extension that removes steady-state tracking error from gravity-model mismatch without breaking the passivity guarantee, then extended the same structure to the 7-DOF right arm — proving the combined hand-plus-arm system passive without requiring the arm to be held fixed.",
+      },
+      {
+        heading: "Sim-to-real control gap",
+        fullWidth: true,
+        body: "The biggest real-robot obstacle: the physical hand's firmware interface only accepts position commands, with no way to send torque or inspect/retune its inner servo — but the derived control laws are torque laws. Solved by designing a virtual-admittance stage that renders the ideal torque command into a position command and proving that stage passive on its own; since the real position servo can't be inspected, it was idealized as a perfect tracker, and under that idealization the combined system was proved input-to-state stable (ISS) — settling to within a bounded error of the target even under model mismatch, rather than claiming exact convergence. This also gives a principled explanation for the small steady-state offset seen on hardware, rather than leaving it as an unexplained artifact. The arm's actuator interface accepts torque directly, so its law could be sent without the admittance stage, but still needed safety floors (a low-authority backup position controller, torque clipping below hardware limits) and had to account for the robot's waist angle in the live gravity term.",
       },
       {
         heading: "Kinematics and planning",
@@ -81,7 +90,7 @@ export const projects: Project[] = [
         body: "RealSense D435i RGB-D, YOLO26 detection and masking, 3D localization into the base frame. LiDAR (Point-LIO SLAM) fused with depth for collision checking.",
       },
       {
-        heading: "Sim-to-real",
+        heading: "Hardware bridging",
         body: "Unitree DDS and Modbus TCP, with Docker bridging the G1's Ubuntu 20.04 Jetson to an Ubuntu 24.04 / ROS 2 Jazzy host. Friction identified with slip tests on PLA cubes and cylinders (μ ≈ 0.34–0.5), then matched in simulation by sweeping 0.1–0.7.",
       },
       {
@@ -102,7 +111,7 @@ export const projects: Project[] = [
       {
         heading: "Logged telemetry",
         fullWidth: true,
-        body: "Arm joint tracking through the grasp sequence — shoulder pitch, elbow, and wrist pitch — comparing the passivity-shaped controller (PH) against a position-PD baseline. Hold error stays close between the two, within roughly 0.02–0.08 rad across all three joints, showing the passivity-shaped law tracks as tightly as the tuned PD baseline it's replacing.",
+        body: "Arm joint tracking through the grasp sequence — shoulder pitch, elbow, and wrist pitch — comparing the passivity-shaped controller (PH) against a position-PD baseline. Hold error stays close between the two across all three joints, showing the passivity-shaped law tracks about as tightly as the tuned PD baseline, but at a much lower control stiffness, while remaining stable. On the hand, the real grasp behavior matched the equilibrium predicted purely from the controller's own logged gains, not fitted after the fact — evidence the theoretical model and the real system agree.",
         media: {
           kind: "image",
           src: "/media/photos/thesis-arm-trajectory-tracking.png",
@@ -112,10 +121,10 @@ export const projects: Project[] = [
       },
     ],
     results: [
-      "Passivity-based force-mode control achieved full four-finger contact on the real G1's right hand (26 Oct 2026).",
-      "Peak per-finger forces 547–591 g in the best run, under the 600 g firmware limit.",
-      "3 of 5 runs (12 s grip) reached ≥0.76 hand closure.",
-      "Results feed Fig. 3 and Table I of an ECC conference paper draft.",
+      "Passivity-based force-mode control achieved full four-finger contact on the real G1's right hand (18 Sept 2026).",
+      "Finger contact forces regulated within the hand's safe operating limits by an admittance-based force controller, validated across repeated real-hardware grasp trials.",
+      "80% grasp success rate across real-hardware trials.",
+      "Being written up as an ECC conference paper draft.",
     ],
     stack: [
       "ROS 2 Jazzy",
@@ -148,11 +157,20 @@ export const projects: Project[] = [
       title: "Humanoid testing with autonomous swarm rovers",
     },
     problem:
-      "Extend perception and autonomy from a single humanoid to a small fleet of ground rovers operating alongside it.",
+      "Developed autonomous tracking and perception demos for company visits to the lab, extending the humanoid lab's sensing and control toolkit beyond the thesis itself.",
     approach: [
       {
         heading: "Autonomous following",
         body: "Swarm rovers detect and track the humanoid and each other, demonstrating coordinated following behavior in the lab.",
+      },
+      {
+        heading: "Autonomous handshaking and grasping",
+        body: "A vision-based demo of the humanoid autonomously detecting a hand and performing an autonomous handshake and grasp.",
+        media: {
+          kind: "youtube",
+          id: "C8PnN_p4V58",
+          title: "Autonomous handshaking demo — vision and autonomous grasping",
+        },
       },
     ],
     results: [],
@@ -162,6 +180,10 @@ export const projects: Project[] = [
       {
         label: "YouTube",
         href: "https://www.youtube.com/watch?v=yIGzrHpH3yY",
+      },
+      {
+        label: "YouTube (handshaking demo)",
+        href: "https://youtu.be/C8PnN_p4V58",
       },
     ],
   },
@@ -266,6 +288,52 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    slug: "everest-biochem-ribbon-blender",
+    title: "Everest Biochem: Ribbon Blender Commissioning & Supply Chain",
+    oneLiner:
+      "Procurement, mechanical design validation, and commissioning of a 2-ton twin-screw ribbon blender that put a sizing-agent product line into production.",
+    role: "Junior Supply Chain Manager / Business Developer — Everest Biochem",
+    dates: "Mar 2023 – Jul 2024",
+    context: "Lahore, Pakistan. Industrial chemical manufacturing.",
+    hero: {
+      kind: "pending",
+      note: "No usable photo on hand for this role yet.",
+    },
+    problem:
+      "Bring a 2-ton twin-screw ribbon blender from procurement through safe, validated commissioning so it could put a sizing-agent product line into production.",
+    approach: [
+      {
+        heading: "Mechanical design & validation",
+        body: "Developed mechanical concept designs for the blender equipment and supported design validation with ANSYS ahead of commissioning.",
+      },
+      {
+        heading: "Procurement & commissioning",
+        body: "Managed procurement and supplier coordination, then commissioning and operation of the blender; prepared procurement, commissioning, operating, safety, and process documentation (SAP, MS Office).",
+      },
+      {
+        heading: "Safety & process systems",
+        body: "Developed safe-management procedures for material handling, packaging, and storage. Built a requirements-engineering workflow and a lab procedure for product testing, including test planning, method development, execution, and reporting against IQ/OQ/PQ qualification principles.",
+      },
+      {
+        heading: "Quality & continuous improvement",
+        body: "Applied Ishikawa and DMAIC methods for root-cause and improvement work, and ran Lean Six Sigma Green Belt activities (including MSA/Gage R&R) for the company. Also conducted market research for the textile industry.",
+      },
+    ],
+    results: [
+      "Commissioned equipment supported a sizing-agent product line generating approximately PKR 5 million in monthly revenue.",
+    ],
+    stack: [
+      "Supply Chain Management",
+      "ANSYS",
+      "SAP",
+      "Lean Six Sigma (Green Belt)",
+      "DMAIC",
+      "IQ/OQ/PQ",
+      "Requirements Engineering",
+    ],
+    links: [],
+  },
+  {
     slug: "airline-operational-continuity",
     title: "Airline Operational Continuity",
     oneLiner:
@@ -332,9 +400,9 @@ export type CurrentRole = {
 export const currentRole: CurrentRole = {
   title: "Research Assistant",
   institution: "University of Groningen — ENTEG",
-  dates: "Oct 2026 – Present",
+  dates: "Sep 2026 – Present",
   detail:
-    "Continuing to support Master's technicians and Bachelor's students in learning the robot stack — advising on robot functionality, use cases, and the movement limitations of the hardware, helping repair and redeploy the hand's software stack across devices, and providing professors with requirements-engineering input on the platform.",
+    "Continuing to manage and consult the project's technicians alongside the Bachelor's students already supervised on the robot stack — advising on robot functionality, use cases, and the movement limitations of the hardware, helping repair and redeploy the robot's software stack across devices, and providing professors with requirements-engineering input on the platform.",
   image: {
     kind: "image",
     src: "/media/photos/enteg-lab-team-g1-tshirt.jpg",
