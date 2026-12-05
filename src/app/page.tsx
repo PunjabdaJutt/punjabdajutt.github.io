@@ -124,7 +124,7 @@ export default function Home() {
                 Overview
               </p>
               <p className="mt-3 text-base leading-relaxed text-foreground">
-                {flagship.problem}
+                {flagship.overview ?? flagship.problem}
               </p>
               <ul className="mt-5 flex flex-col gap-2">
                 {flagship.results.map((r) => (

@@ -91,6 +91,11 @@ export default async function ProjectPage({
             <p className="font-mono text-xs uppercase tracking-wide text-accent">
               The problem
             </p>
+            {project.problemMedia && (
+              <div className="mt-6">
+                <Media media={project.problemMedia} />
+              </div>
+            )}
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="max-w-xl text-base leading-relaxed text-foreground">

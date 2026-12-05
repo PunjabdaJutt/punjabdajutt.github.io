@@ -28,11 +28,13 @@ export type Project = {
   title: string;
   flagship?: boolean;
   oneLiner: string;
+  overview?: string;
   role: string;
   dates: string;
   context: string;
   hero: MediaBlock;
   problem: string;
+  problemMedia?: MediaBlock;
   approach: ApproachBlock[];
   results: string[];
   stack: string[];
@@ -46,6 +48,8 @@ export const projects: Project[] = [
     flagship: true,
     oneLiner:
       "A white-box manipulation stack for the Unitree G1, taken from simulation to real hardware with a passivity-proven controller as the only finger actuator.",
+    overview:
+      "Built a dexterous-manipulation architecture — C++, ROS 2, and the Python Unitree SDK — applying a novel energy-based Port-Hamiltonian control system to the Unitree G1, producing impedance-control grasping that adapts to grab objects of any shape.",
     role: "MSc Thesis — University of Groningen",
     dates: "Apr 2026 – Sep 2026",
     context: "Netherlands. Unitree G1 + Inspire hand.",
@@ -57,8 +61,19 @@ export const projects: Project[] = [
       fit: "contain",
     },
     problem:
-      "In charge of foundational robot-learning work on the University of Groningen's Unitree G1, building its entire software and safety stack from the ground up — a ROS 2 integration, a Python Unitree SDK layer, and the safety systems guarding the hardware — starting from nothing but the robot's base position-PID joint control, and developing demos for company visits. For the thesis: humanoid hands need to grasp objects of unknown shape safely — bounding interaction energy, not just tracking a reference position — and classical PID control carries no such energy-based guarantee. The task was to design a Port-Hamiltonian (PH) control architecture, where energy storage, dissipation, and power exchange are explicit in the controller's structure so that passivity (a formal stability/safety property) follows automatically, for the G1's underactuated Inspire hand and right arm — and to validate it on real hardware, not just in simulation.",
+      "The problem we set out to solve: can a humanoid's manipulation behavior be represented in terms of energy — via a Port-Hamiltonian (PH) system — rather than through classical joint-space PID, and is that representation actually better where it matters? A PH model makes energy storage, dissipation, and power exchange explicit in the controller's own structure, so passivity (a formal stability and safety property) falls out automatically, instead of being tuned for after the fact and verified only empirically. We used this to design a mode-switching PH controller for the G1's underactuated Inspire hand and right arm: the same energy-shaping structure governs free-space reaching and in-contact force regulation, with the switch between the two staying provably passive end to end. The diagram below, from the ECC conference paper, shows that closed-loop structure.",
+    problemMedia: {
+      kind: "image",
+      src: "/media/photos/thesis-problem-irregular-grip.jpg",
+      alt: "Unitree G1 Inspire hand gripping an irregularly shaped foam object",
+      fit: "cover",
+    },
     approach: [
+      {
+        heading: "Scope",
+        fullWidth: true,
+        body: "In charge of foundational robot-learning work on the University of Groningen's Unitree G1, building its entire software and safety stack from the ground up — a ROS 2 integration, a Python Unitree SDK layer, and the safety systems guarding the hardware — starting from nothing but the robot's base position-PID joint control, and developing demos for company visits. For the thesis: humanoid hands need to grasp objects of unknown shape safely — bounding interaction energy, not just tracking a reference position — and classical PID control carries no such energy-based guarantee. The task was to design a Port-Hamiltonian (PH) control architecture for the G1's underactuated Inspire hand and right arm, and to validate it on real hardware, not just in simulation.",
+      },
       {
         heading: "Modeling",
         body: "Parsed the G1's own URDF into a full kinematic tree to get forward kinematics and gravity terms consistent with Port-Hamiltonian multibody theory. Problem: the hand's 24 joints are mechanically coupled (mimic linkages) down to 12 independently actuated ones. Solved by treating the mimic coupling as an ideal workless constraint and deriving a reduced dynamic model directly from it, rather than hand-modeling an equivalent simplified hand.",
@@ -66,11 +81,22 @@ export const projects: Project[] = [
       {
         heading: "Control design",
         body: "Designed a passivity-based law that switches between a position/impedance mode (gravity compensation plus virtual spring and damping) for free-space reaching, and a force-regulating mode once contact is detected (regulating toward a desired contact torque via a virtual spring-to-torque mapping). Proved both modes passive via Lyapunov-style energy arguments, extending a known force-impedance approach to this underactuated, mimic-coupled hand. Also designed and proved passive an integral-action extension that removes steady-state tracking error from gravity-model mismatch without breaking the passivity guarantee, then extended the same structure to the 7-DOF right arm — proving the combined hand-plus-arm system passive without requiring the arm to be held fixed.",
+        media: {
+          kind: "image",
+          src: "/media/photos/thesis-ph-control-diagram.png",
+          alt: "Block diagram of the switchable position-mode and force-mode Port-Hamiltonian control loop feeding the Isaac Lab plant",
+          fit: "contain",
+        },
       },
       {
         heading: "Sim-to-real control gap",
         fullWidth: true,
-        body: "The biggest real-robot obstacle: the physical hand's firmware interface only accepts position commands, with no way to send torque or inspect/retune its inner servo — but the derived control laws are torque laws. Solved by designing a virtual-admittance stage that renders the ideal torque command into a position command and proving that stage passive on its own; since the real position servo can't be inspected, it was idealized as a perfect tracker, and under that idealization the combined system was proved input-to-state stable (ISS) — settling to within a bounded error of the target even under model mismatch, rather than claiming exact convergence. This also gives a principled explanation for the small steady-state offset seen on hardware, rather than leaving it as an unexplained artifact. The arm's actuator interface accepts torque directly, so its law could be sent without the admittance stage, but still needed safety floors (a low-authority backup position controller, torque clipping below hardware limits) and had to account for the robot's waist angle in the live gravity term.",
+        body: "The real hand's firmware only accepts position commands, but the derived law is a torque law. A virtual-admittance stage renders the torque command into position and is proven passive in its own right; treating the position servo as an idealized perfect tracker, the combined system is proved input-to-state stable (ISS) — explaining the small steady-state offset seen on hardware rather than leaving it unexplained. The arm takes torque directly, but still needed safety floors (a backup position controller, torque clipping) and a live waist-angle correction in its gravity term.",
+        media: {
+          kind: "image",
+          src: "/media/photos/thesis-isaac-sim-scene.jpg",
+          alt: "Isaac Sim digital twin of the Unitree G1 holding a cylinder next to a bin on a table",
+        },
       },
       {
         heading: "Kinematics and planning",
@@ -88,6 +114,11 @@ export const projects: Project[] = [
       {
         heading: "Perception",
         body: "RealSense D435i RGB-D, YOLO26 detection and masking, 3D localization into the base frame. LiDAR (Point-LIO SLAM) fused with depth for collision checking.",
+        media: {
+          kind: "image",
+          src: "/media/photos/thesis-perception-detection-overlay.png",
+          alt: "RealSense RGB-D detection overlay showing a bounding box and localized grasp point on a cylindrical object",
+        },
       },
       {
         heading: "Hardware bridging",
@@ -378,7 +409,7 @@ export const person = {
     "Port-Hamiltonian Control",
   ],
   summary:
-    "I'm a control theorist who ships on hardware. My work takes passivity-based control theory — proofs, not just tuned gains — from simulation in Isaac Sim and MuJoCo onto a real Unitree G1 humanoid.",
+    "I'm a control engineer who ships on hardware. My work takes nonlinear control — proofs, not just tuned gains — from projects in both Isaac Sim and MuJoCo onto real humanoid robots, for dexterous manipulation.",
   heroImage: "/media/photos/hero-thesis-defence-presenting.jpg",
   email: "ammar.akhlaqahmed1@gmail.com",
   github: "https://github.com/PunjabdaJutt",
@@ -522,7 +553,7 @@ export const softwareTools: SoftwareTool[] = [
   { name: "Docker", logo: "/media/logos/docker.svg" },
   { name: "Ubuntu", logo: "/media/logos/ubuntu.svg" },
   { name: "NVIDIA Isaac Sim", logo: "/media/logos/nvidia.svg" },
-  { name: "Wolfram Mathematica", logo: "/media/logos/wolfram-mathematica.svg" },
+  { name: "C++", logo: "/media/logos/cpp.svg" },
   { name: "LaTeX", logo: "/media/logos/latex.svg" },
   { name: "Obsidian", logo: "/media/logos/obsidian.svg" },
 ];
