@@ -20,6 +20,7 @@ export type ApproachBlock = {
   heading: string;
   body: string;
   media?: MediaBlock;
+  side?: { heading: string; body: string };
   fullWidth?: boolean;
 };
 
@@ -72,19 +73,19 @@ export const projects: Project[] = [
       {
         heading: "Scope",
         fullWidth: true,
-        body: "In charge of foundational robot-learning work on the University of Groningen's Unitree G1, building its entire software and safety stack from the ground up — a ROS 2 integration, a Python Unitree SDK layer, and the safety systems guarding the hardware — starting from nothing but the robot's base position-PID joint control, and developing demos for company visits. For the thesis: humanoid hands need to grasp objects of unknown shape safely — bounding interaction energy, not just tracking a reference position — and classical PID control carries no such energy-based guarantee. The task was to design a Port-Hamiltonian (PH) control architecture for the G1's underactuated Inspire hand and right arm, and to validate it on real hardware, not just in simulation.",
-      },
-      {
-        heading: "Modeling",
-        body: "Parsed the G1's own URDF into a full kinematic tree to get forward kinematics and gravity terms consistent with Port-Hamiltonian multibody theory. Problem: the hand's 24 joints are mechanically coupled (mimic linkages) down to 12 independently actuated ones. Solved by treating the mimic coupling as an ideal workless constraint and deriving a reduced dynamic model directly from it, rather than hand-modeling an equivalent simplified hand.",
+        body: "Built the G1's software and safety stack from scratch — ROS 2 integration, Python Unitree SDK layer, safety systems — starting from the robot's base position-PID control. For the thesis: designed and validated on real hardware a Port-Hamiltonian control architecture letting the underactuated Inspire hand and right arm grasp unknown-shaped objects safely, bounding interaction energy rather than just tracking position.",
+        side: {
+          heading: "Modeling",
+          body: "Parsed the G1's own URDF into a full kinematic tree to get forward kinematics and gravity terms consistent with Port-Hamiltonian multibody theory. Problem: the hand's 24 joints are mechanically coupled (mimic linkages) down to 12 independently actuated ones. Solved by treating the mimic coupling as an ideal workless constraint and deriving a reduced dynamic model directly from it, rather than hand-modeling an equivalent simplified hand.",
+        },
       },
       {
         heading: "Control design",
-        body: "Designed a passivity-based law that switches between a position/impedance mode (gravity compensation plus virtual spring and damping) for free-space reaching, and a force-regulating mode once contact is detected (regulating toward a desired contact torque via a virtual spring-to-torque mapping). Proved both modes passive via Lyapunov-style energy arguments, extending a known force-impedance approach to this underactuated, mimic-coupled hand. Also designed and proved passive an integral-action extension that removes steady-state tracking error from gravity-model mismatch without breaking the passivity guarantee, then extended the same structure to the 7-DOF right arm — proving the combined hand-plus-arm system passive without requiring the arm to be held fixed.",
+        body: "uc = gc(q̄) − Kp·e − Kd·q̇c — gravity compensation plus a virtual spring-damper law, swapping in a contact-torque tracking term once force mode engages.",
         media: {
           kind: "image",
-          src: "/media/photos/thesis-ph-control-diagram.png",
-          alt: "Block diagram of the switchable position-mode and force-mode Port-Hamiltonian control loop feeding the Isaac Lab plant",
+          src: "/media/photos/thesis-ph-architecture-diagram.png",
+          alt: "PH controller architecture: HAND12 position/force-mode law and virtual admittance driving the Inspire hand, and the Arm PH law driving the right arm over rt/arm_sdk",
           fit: "contain",
         },
       },

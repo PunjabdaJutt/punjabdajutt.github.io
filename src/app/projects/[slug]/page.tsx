@@ -124,6 +124,16 @@ export default async function ProjectPage({
                     {group.block.body}
                   </p>
                 </div>
+                {group.block.side && (
+                  <div className="lg:col-span-6 lg:col-start-7 lg:self-center">
+                    <h3 className="text-lg font-semibold text-foreground">
+                      {group.block.side.heading}
+                    </h3>
+                    <p className="mt-3 max-w-md text-base leading-relaxed text-muted">
+                      {group.block.side.body}
+                    </p>
+                  </div>
+                )}
                 {group.block.media && (
                   <div className="lg:col-span-6 lg:col-start-7">
                     <Media media={group.block.media} />
