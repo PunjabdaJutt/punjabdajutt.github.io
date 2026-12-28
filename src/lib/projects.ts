@@ -50,8 +50,8 @@ export const projects: Project[] = [
     oneLiner:
       "A white-box manipulation stack for the Unitree G1, taken from simulation to real hardware with a passivity-proven controller as the only finger actuator.",
     overview:
-      "Built a dexterous-manipulation architecture — C++, ROS 2, and the Python Unitree SDK — applying a novel energy-based Port-Hamiltonian control system to the Unitree G1, producing impedance-control grasping that adapts to grab objects of any shape.",
-    role: "MSc Thesis — University of Groningen",
+      "Built a dexterous-manipulation architecture (C++, ROS 2 and the Python Unitree SDK), applying a novel energy-based Port-Hamiltonian control system to the Unitree G1, producing impedance-control grasping that adapts to grab objects of any shape.",
+    role: "MSc Thesis, University of Groningen",
     dates: "Apr 2026 – Sep 2026",
     context: "Netherlands. Unitree G1 + Inspire hand.",
     hero: {
@@ -62,7 +62,7 @@ export const projects: Project[] = [
       fit: "contain",
     },
     problem:
-      "The problem we set out to solve: can a humanoid's manipulation behavior be represented in terms of energy — via a Port-Hamiltonian (PH) system — rather than through classical joint-space PID, and is that representation actually better where it matters? A PH model makes energy storage, dissipation, and power exchange explicit in the controller's own structure, so passivity (a formal stability and safety property) falls out automatically, instead of being tuned for after the fact and verified only empirically. We used this to design a mode-switching PH controller for the G1's underactuated Inspire hand and right arm: the same energy-shaping structure governs free-space reaching and in-contact force regulation, with the switch between the two staying provably passive end to end. The diagram below, from the ECC conference paper, shows that closed-loop structure.",
+      "The problem we set out to solve: can a humanoid's manipulation behavior be represented in terms of energy, using a Port-Hamiltonian (PH) system, rather than through classical joint-space PID, and is that representation actually better where it matters? A PH model makes energy storage, dissipation, and power exchange explicit in the controller's own structure, so passivity (a formal stability and safety property) falls out automatically, instead of being tuned for after the fact and verified only empirically. We used this to design a mode-switching PH controller for the G1's underactuated Inspire hand and right arm: the same energy-shaping structure governs free-space reaching and in-contact force regulation, with the switch between the two staying provably passive end to end. The diagram below, from the ECC conference paper, shows that closed-loop structure.",
     problemMedia: {
       kind: "image",
       src: "/media/photos/thesis-problem-irregular-grip.jpg",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
       {
         heading: "Scope",
         fullWidth: true,
-        body: "Built the G1's software and safety stack from scratch — ROS 2 integration, Python Unitree SDK layer, safety systems — starting from the robot's base position-PID control. For the thesis: designed and validated on real hardware a Port-Hamiltonian control architecture letting the underactuated Inspire hand and right arm grasp unknown-shaped objects safely, bounding interaction energy rather than just tracking position.",
+        body: "Built the G1's software and safety stack from scratch (ROS 2 integration, Python Unitree SDK layer, safety systems), starting from the robot's base position-PID control. For the thesis: designed and validated on real hardware a Port-Hamiltonian control architecture letting the underactuated Inspire hand and right arm grasp unknown-shaped objects safely, bounding interaction energy rather than just tracking position.",
         side: {
           heading: "Modeling",
           body: "Parsed the G1's own URDF into a full kinematic tree to get forward kinematics and gravity terms consistent with Port-Hamiltonian multibody theory. Problem: the hand's 24 joints are mechanically coupled (mimic linkages) down to 12 independently actuated ones. Solved by treating the mimic coupling as an ideal workless constraint and deriving a reduced dynamic model directly from it, rather than hand-modeling an equivalent simplified hand.",
@@ -81,7 +81,7 @@ export const projects: Project[] = [
       },
       {
         heading: "Control design",
-        body: "uc = gc(q̄) − Kp·e − Kd·q̇c — gravity compensation plus a virtual spring-damper law, swapping in a contact-torque tracking term once force mode engages.",
+        body: "uc = gc(q̄) − Kp·e − Kd·q̇c: gravity compensation plus a virtual spring-damper law, swapping in a contact-torque tracking term once force mode engages.",
         media: {
           kind: "image",
           src: "/media/photos/thesis-ph-architecture-diagram.png",
@@ -92,7 +92,7 @@ export const projects: Project[] = [
       {
         heading: "Sim-to-real control gap",
         fullWidth: true,
-        body: "The real hand's firmware only accepts position commands, but the derived law is a torque law. A virtual-admittance stage renders the torque command into position and is proven passive in its own right; treating the position servo as an idealized perfect tracker, the combined system is proved input-to-state stable (ISS) — explaining the small steady-state offset seen on hardware rather than leaving it unexplained. The arm takes torque directly, but still needed safety floors (a backup position controller, torque clipping) and a live waist-angle correction in its gravity term.",
+        body: "The real hand's firmware only accepts position commands, but the derived law is a torque law. A virtual-admittance stage renders the torque command into position and is proven passive in its own right; treating the position servo as an idealized perfect tracker, the combined system is proved input-to-state stable (ISS). This explains the small steady-state offset seen on hardware rather than leaving it unexplained. The arm takes torque directly, but still needed safety floors (a backup position controller, torque clipping) and a live waist-angle correction in its gravity term.",
         media: {
           kind: "image",
           src: "/media/photos/thesis-isaac-sim-scene.jpg",
@@ -143,7 +143,7 @@ export const projects: Project[] = [
       {
         heading: "Logged telemetry",
         fullWidth: true,
-        body: "Arm joint tracking through the grasp sequence — shoulder pitch, elbow, and wrist pitch — comparing the passivity-shaped controller (PH) against a position-PD baseline. Hold error stays close between the two across all three joints, showing the passivity-shaped law tracks about as tightly as the tuned PD baseline, but at a much lower control stiffness, while remaining stable. On the hand, the real grasp behavior matched the equilibrium predicted purely from the controller's own logged gains, not fitted after the fact — evidence the theoretical model and the real system agree.",
+        body: "Arm joint tracking through the grasp sequence (shoulder pitch, elbow and wrist pitch), comparing the passivity-shaped controller (PH) against a position-PD baseline. Hold error stays close between the two across all three joints, showing the passivity-shaped law tracks about as tightly as the tuned PD baseline, but at a much lower control stiffness, while remaining stable. On the hand, the real grasp behavior matched the equilibrium predicted purely from the controller's own logged gains, not fitted after the fact. This shows the theoretical model and the real system agree.",
         media: {
           kind: "image",
           src: "/media/photos/thesis-arm-trajectory-tracking.png",
@@ -156,6 +156,7 @@ export const projects: Project[] = [
       "Passivity-based force-mode control achieved full four-finger contact on the real G1's right hand (18 Sept 2026).",
       "Finger contact forces regulated within the hand's safe operating limits by an admittance-based force controller, validated across repeated real-hardware grasp trials.",
       "80% grasp success rate across real-hardware trials.",
+      "The impedance-mode controller let the fingers conform to and grasp objects of arbitrary shape, without needing a shape-specific grasp plan.",
       "Being written up as an ECC conference paper draft.",
     ],
     stack: [
@@ -176,11 +177,127 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "g1-vla-pick-and-place",
+    title: "Hybrid Control of Language-Driven Dexterous Manipulation (VLA)",
+    oneLiner:
+      "Hybrid control for the Unitree G1: a Vision-Language-Action (VLA) front end turns a text prompt into a target, and inverse kinematics moves the arms to it. Port-Hamiltonian contact control is the next step. 29/30 first-try placements in MuJoCo.",
+    role: "Research Project",
+    dates: "Dec 2026 – Present",
+    context: "MuJoCo 3.17 simulation of the Unitree G1 with Inspire hands. The target is the real G1 EDU Ultimate.",
+    hero: {
+      kind: "image",
+      src: "/media/photos/vla-pipeline.gif",
+      alt: "Animated pipeline window going through every stage of a pick-and-place run: VLM box, SAM outline, Cutie tracking through grasp and lift, then place, release and done",
+      fit: "contain",
+    },
+    problem:
+      "Situation: in my thesis the G1 could grasp safely, but I had to give it the target by hand every time. A robot in a factory needs to find an object from a plain instruction and put it in the right place. Task: build a pipeline, based on the DexGraspVLA paper, that reads a text prompt, finds the object in the cameras, picks it up and places it on a target spot. It has to work reliably, because its runs will be the training data for a learned policy.",
+    approach: [
+      {
+        heading: "MuJoCo setup",
+        fullWidth: true,
+        body: "The scene runs in MuJoCo 3.17. It has the 29-joint Unitree G1 on a fixed base with 6-joint Inspire FTP hands, a table, a 6.5 cm cube and a white target spot. Three cameras watch the table: one in the head (RealSense), one at the side and one on the wrist. The joints use PD position control at about 31 Hz. I tuned the gains from step responses so they carry over to the real arm.",
+        media: {
+          kind: "image",
+          src: "/media/photos/vla-place-3.png",
+          alt: "MuJoCo scene of the Unitree G1 at a table with the green cube set down on the white target spot",
+        },
+      },
+      {
+        heading: "Perception from language",
+        body: "Qwen2.5-VL-3B reads the prompt and draws a box around the object. SAM (ViT-H) turns the box into an exact outline, and the Cutie tracker follows that outline in each camera. The cube's 3D position comes from the tracked outlines. In a full run with these models, the cube was located to within 0.7 cm and placed 0.6 cm from the spot on the first try. The picture shows the VLM box in yellow and the SAM outline in green.",
+        media: {
+          kind: "image",
+          src: "/media/photos/vla-window-05-sam.png",
+          alt: "Pipeline window at the SAM stage: yellow VLM box and green SAM outline around the green cube in the head and side camera views, with the prompt 'put the green cube on the white spot'",
+          fit: "contain",
+        },
+      },
+      {
+        heading: "Tracking through the grasp",
+        body: "Cutie keeps tracking the cube in the head, side and wrist cameras while the hand closes. The red cross marks where the arm is aiming.",
+        media: {
+          kind: "image",
+          src: "/media/photos/vla-window-07-grasp.png",
+          alt: "Pipeline window at the grasp stage: Cutie's green outline tracking the cube in the head, side and wrist camera views",
+          fit: "contain",
+        },
+      },
+      {
+        heading: "Full pipeline run",
+        fullWidth: true,
+        body: "One complete run with the real models, stage by stage: look → VLM → SAM → approach → grasp → lift → place → release → camera check → done. The cube was placed on the first try, 0.6 cm from the target spot.",
+        media: {
+          kind: "image",
+          src: "/media/photos/vla-pipeline.gif",
+          alt: "Animated pipeline window going through every stage of a pick-and-place run: VLM box, SAM outline, Cutie tracking through grasp and lift, then place, release and done",
+          fit: "contain",
+        },
+      },
+      {
+        heading: "Grasping",
+        body: "The right hand comes down over the cube and closes around it with a light push before lifting. I found the hand's grasp pose with a cross-entropy search.",
+        media: {
+          kind: "image",
+          src: "/media/photos/vla-place-1.png",
+          alt: "MuJoCo render of the Unitree G1's right hand closing around the green cube on the table",
+        },
+      },
+      {
+        heading: "Upper-body motion",
+        body: "Damped-least-squares inverse kinematics moves the waist and both arms together, 17 joints in total.",
+      },
+      {
+        heading: "Task state machine",
+        body: "Approach → grasp → lift → place → release by opening slowly (following Kazemi et al.) → check the placement with the camera → retry, up to 3 attempts.",
+        media: {
+          kind: "image",
+          src: "/media/photos/vla-place-2.png",
+          alt: "MuJoCo render of the Unitree G1 holding the lifted green cube, about to carry it to the white target spot",
+        },
+      },
+      {
+        heading: "Placement",
+        body: "The cube set down on the white target spot, 1.7 cm from its centre, on the first attempt.",
+        media: {
+          kind: "image",
+          src: "/media/photos/vla-place-4.png",
+          alt: "Close-up of the green cube resting on the white target spot",
+        },
+      },
+      {
+        heading: "Currently researching",
+        fullWidth: true,
+        body: "I am testing Unitree's real-arm gains on more runs, fixing the left hand rising 0.9 cm during the grasp, measuring how hard the grasp presses on the table, and writing a safety checklist for the real robot. I am also starting to train the action model, using the IK controller's motions as training data for a DexGraspVLA-style policy. Until that model is trained, the motion comes from IK and the state machine.",
+      },
+      {
+        heading: "End goal",
+        fullWidth: true,
+        body: "Run the trained policy on the real Unitree G1 for whole-body grasping and picking of objects on a factory floor. After that, add the Port-Hamiltonian grasp controller from my thesis to the policy next to the IK. The robot would then keep the thesis's stability guarantee when it touches an object, instead of using plain PD position control as it does now.",
+      },
+    ],
+    results: [
+      "Tuning spots: first-try success went from 15/29 to 29/30 after four fixes. All 30 placed, with a median error of 1.5 cm.",
+      "New spots it was never tuned on: 36/40 on the first try, 40/40 placed.",
+      "End-to-end runs with the real models (VLM + SAM + Cutie): 4/4 placed on the first try, 1.1–2.8 cm from the spot.",
+      "First test with Unitree's real-arm gains: 9/10 on the first try, 10/10 placed (single seed).",
+    ],
+    stack: [
+      "MuJoCo",
+      "Qwen2.5-VL",
+      "SAM",
+      "Cutie",
+      "Inverse Kinematics",
+      "Python",
+    ],
+    links: [{ label: "GitHub", href: "https://github.com/PunjabdaJutt" }],
+  },
+  {
     slug: "humanoid-swarm-rovers",
     title: "Humanoid Testing with Autonomous Swarm Rovers",
     oneLiner:
       "Autonomous swarm rovers interacting with and following a humanoid robot, extending the same sensing and control toolkit to multi-agent ground robots.",
-    role: "Research Assistant — University of Groningen humanoid lab",
+    role: "Research Assistant, University of Groningen humanoid lab",
     dates: "2026",
     context: "Part of the same humanoid-lab robotics work as the thesis.",
     hero: {
@@ -201,7 +318,7 @@ export const projects: Project[] = [
         media: {
           kind: "youtube",
           id: "C8PnN_p4V58",
-          title: "Autonomous handshaking demo — vision and autonomous grasping",
+          title: "Autonomous handshaking demo: vision and autonomous grasping",
         },
       },
     ],
@@ -230,10 +347,10 @@ export const projects: Project[] = [
     hero: {
       kind: "youtube",
       id: "xbVRN4Pcwng",
-      title: "Self-balancing bike — PID and funnel control",
+      title: "Self-balancing bike: PID and funnel control",
     },
     problem:
-      "Keep a bike upright and on a tracked path using funnel control — a constrained-tracking approach that guarantees the error stays inside a prescribed, shrinking funnel — rather than a conventional fixed-gain PID.",
+      "Keep a bike upright and on a tracked path using funnel control (a constrained-tracking method that keeps the error inside a prescribed, shrinking funnel) rather than a conventional fixed-gain PID.",
     approach: [
       {
         heading: "Funnel control",
@@ -255,13 +372,13 @@ export const projects: Project[] = [
     title: "DIFFER: Advanced Divertor Control of Tokamak",
     oneLiner:
       "A MATLAB toolbox for nonlinear system identification and model-based stability analysis of fusion-reactor divertor control, delivered to DIFFER.",
-    role: "Control Engineering Project — DIFFER (Dutch Institute for Fundamental Energy Research)",
+    role: "Control Engineering Project, DIFFER (Dutch Institute for Fundamental Energy Research)",
     dates: "Sep 2025 – Feb 2026",
     context: "Fusion-reactor divertor control, delivered to DIFFER's GitLab.",
     hero: {
       kind: "image",
       src: "/media/photos/differ-institute-building.jpg",
-      alt: "DIFFER — Dutch Institute for Fundamental Energy Research — building exterior",
+      alt: "DIFFER (Dutch Institute for Fundamental Energy Research) building exterior",
     },
     problem:
       "Analyze and design stable control for the nonlinear, time-delayed dynamics of tokamak divertor heat and particle exhaust.",
@@ -278,7 +395,7 @@ export const projects: Project[] = [
           src: "/media/photos/tokamak-jet-divertor.jpg",
           alt: "Sub-divertor structure of the Joint European Torus (JET) tokamak",
           credit:
-            "X. Litaudon et al., \"Overview of the JET results in support to ITER,\" Nucl. Fusion 57 102001 (2017), fig. 10 — CC BY 3.0, via Wikimedia Commons",
+            "X. Litaudon et al., \"Overview of the JET results in support to ITER,\" Nucl. Fusion 57 102001 (2017), fig. 10, CC BY 3.0, via Wikimedia Commons",
         },
       },
       {
@@ -295,7 +412,7 @@ export const projects: Project[] = [
     title: "Precision Chopper MPC",
     oneLiner:
       "Finite-horizon MPC for a satellite chopper blade, rejecting vibration and compensating hysteresis and thermal drift against calibrated reference loads.",
-    role: "Coursework — OptoMechatronics",
+    role: "Coursework, OptoMechatronics",
     dates: "Feb 2025",
     context: "Satellite chopper blade, blackbody and deep-space reference calibration.",
     hero: {
@@ -324,7 +441,7 @@ export const projects: Project[] = [
     title: "Everest Biochem: Ribbon Blender Commissioning & Supply Chain",
     oneLiner:
       "Procurement, mechanical design validation, and commissioning of a 2-ton twin-screw ribbon blender that put a sizing-agent product line into production.",
-    role: "Junior Supply Chain Manager / Business Developer — Everest Biochem",
+    role: "Junior Supply Chain Manager / Business Developer, Everest Biochem",
     dates: "Mar 2023 – Jul 2024",
     context: "Lahore, Pakistan. Industrial chemical manufacturing.",
     hero: {
@@ -366,11 +483,71 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    slug: "switching-hybrid-observer",
+    title: "Switching Hybrid Observer with Event-Based Sensing",
+    oneLiner:
+      "A self-directed demonstrator comparing fixed-gain, switching, and event-based (spike-driven) state observers on a Lur'e-type nonlinear plant, with a numerically verified common-Lyapunov stability certificate.",
+    role: "Self-Directed Project",
+    dates: "Dec 2026",
+    context:
+      "Built independently to explore hybrid and neuromorphic-style state estimation, inspired by published research directions in switching/hybrid observers for event-based sensing. No lab or supervisor affiliation.",
+    hero: {
+      kind: "image",
+      src: "/media/photos/switching-observer-tracking.png",
+      alt: "Tracking comparison of fixed-gain, switching, and event-based observers against the true plant state",
+      fit: "contain",
+    },
+    problem:
+      "For a Lur'e-type nonlinear plant (sector-bounded nonlinearity, the same form used in the DIFFER divertor-control work), can a hybrid observer that switches from a high-gain to a low-gain mode once the error is small match a fixed-high-gain observer's convergence speed while rejecting far more steady-state noise? And separately, how little event-based ('neuromorphic-style') sensing (spikes rather than continuous samples) does an observer need to still track the state well?",
+    approach: [
+      {
+        heading: "Plant and sensing",
+        body: "A Lur'e plant with a sector-bounded nonlinearity, sensed either continuously or through a send-on-delta / integrate-and-fire spike encoder that models event-based sensing as state jumps rather than fixed-rate samples.",
+      },
+      {
+        heading: "Four observer variants",
+        body: "A continuous high-gain baseline, a hysteresis-switching hybrid observer (gain drops once the error is small), and event-based versions of each driven by the spike encoder: four variants in total, compared head-to-head.",
+        media: {
+          kind: "image",
+          src: "/media/photos/switching-observer-tracking.png",
+          alt: "Tracking comparison of fixed-gain, switching, and event-based observers against the true plant state",
+          fit: "contain",
+        },
+      },
+      {
+        heading: "Stability certificate",
+        body: "A common-quadratic-Lyapunov certificate, numerically verified across both switching modes and the jump at the switch itself. It uses the same dissipation-inequality argument as the port-Hamiltonian grasp controller in the thesis, applied here to a switched system rather than a continuous one.",
+        media: {
+          kind: "image",
+          src: "/media/photos/switching-observer-lyapunov.png",
+          alt: "Numerical verification of the common-quadratic-Lyapunov certificate across both observer modes and the switching jump",
+          fit: "contain",
+        },
+      },
+      {
+        heading: "Debugging note",
+        body: "The first version switched gain on the raw noisy residual, which caused chattering back to high gain under noise. Fixed by switching on an exponentially smoothed residual instead.",
+      },
+      {
+        heading: "Honest limitations",
+        fullWidth: true,
+        body: "The plant's nonlinearity is assumed known to the observer, the spike encoder is noise-free and idealized, and the Lyapunov certificate is checked numerically rather than proved via a formal SOS (sum-of-squares) program. A MATLAB/Simulink companion script is included but untested, since no MATLAB was available while building this.",
+      },
+    ],
+    results: [
+      "The switching observer matched the fixed-high-gain baseline's convergence speed while cutting steady-state noise error roughly 5–10x.",
+      "At high noise levels, the switching observer was the only variant that still converged. The fixed-gain baseline never settled.",
+      "The event-based (spike) variant tracked the true state well from roughly 3 Hz of sparse spike events, versus 1000 Hz of continuous sampling for the baseline.",
+    ],
+    stack: ["Python", "NumPy", "SciPy", "Matplotlib", "Lyapunov Stability", "Lur'e Systems"],
+    links: [{ label: "GitHub", href: "https://github.com/PunjabdaJutt" }],
+  },
+  {
     slug: "airline-operational-continuity",
     title: "Airline Operational Continuity",
     oneLiner:
       "A systems-engineering V-model for keeping airline operations continuous through major disruptions, from requirements through verification and validation.",
-    role: "Systems Engineering Project — GENESYS",
+    role: "Systems Engineering Project, GENESYS",
     dates: "Apr – Jun 2025",
     context: "Disruption scenarios: war, Icelandic volcanic airspace closure.",
     hero: {
@@ -410,7 +587,7 @@ export const person = {
     "Port-Hamiltonian Control",
   ],
   summary:
-    "I'm a control engineer who ships on hardware. My work takes nonlinear control — proofs, not just tuned gains — from projects in both Isaac Sim and MuJoCo onto real humanoid robots, for dexterous manipulation.",
+    "I'm a control engineer who ships on hardware. My work takes nonlinear control (proofs, not just tuned gains) from projects in both Isaac Sim and MuJoCo onto real humanoid robots, for dexterous manipulation.",
   heroImage: "/media/photos/hero-thesis-defence-presenting.jpg",
   email: "ammar.akhlaqahmed1@gmail.com",
   github: "https://github.com/PunjabdaJutt",
@@ -431,10 +608,10 @@ export type CurrentRole = {
 
 export const currentRole: CurrentRole = {
   title: "Research Assistant",
-  institution: "University of Groningen — ENTEG",
+  institution: "University of Groningen, ENTEG",
   dates: "Sep 2026 – Present",
   detail:
-    "Continuing to manage and consult the project's technicians alongside the Bachelor's students already supervised on the robot stack — advising on robot functionality, use cases, and the movement limitations of the hardware, helping repair and redeploy the robot's software stack across devices, and providing professors with requirements-engineering input on the platform.",
+    "Continuing to manage and consult the project's technicians alongside the Bachelor's students already supervised on the robot stack: advising on robot functionality, use cases, and the movement limitations of the hardware, helping repair and redeploy the robot's software stack across devices, and providing professors with requirements-engineering input on the platform.",
   image: {
     kind: "image",
     src: "/media/photos/enteg-lab-team-g1-tshirt.jpg",
@@ -476,7 +653,7 @@ export const education: EducationEntry[] = [
       "Partial differential equations, topology and metric spaces, mechanics, waves and vibrations, vector analysis, group theory.",
     image: {
       src: "/media/photos/campus-forman-christian-college.webp",
-      alt: "Forman Christian College, Lahore — main academic building",
+      alt: "Forman Christian College, Lahore, main academic building",
       credit: "Photo: facebook.com/jjkhan.photography",
     },
   },

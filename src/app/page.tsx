@@ -101,11 +101,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Thesis — flagship showcase */}
+      {/* Thesis: flagship showcase */}
       <section id="thesis" className="px-6 py-20 sm:px-10 lg:px-16">
         <div className="mx-auto max-w-6xl">
           <p className="font-mono text-xs uppercase tracking-wide text-accent">
-            Flagship — MSc Thesis
+            Flagship · MSc Thesis
           </p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground">
             {flagship.title}
@@ -326,13 +326,19 @@ export default function Home() {
             Co-Founder, Mango Millionaires
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground">
-            A mango fruit roll company, converting delicious mangoes into
-            fruit rolls and total world domination (someday). Revenue: not
-            yet. Product: not yet. Mangoes: plenty.
+            A food startup in the Netherlands, run as a partnership with my
+            co-founder. Our first product is a dried chaunsa mango bar with no
+            added sugar, made for the Dutch market. We&apos;re pre-launch, with
+            a first trial run planned for late February to early March 2027.
           </p>
-          <p className="mt-2 max-w-xl font-mono text-sm text-muted">
-            Status: in development.
-          </p>
+          <a
+            href="https://www.instagram.com/mangomillionaires.mp4/"
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 inline-block font-mono text-sm text-foreground underline decoration-border underline-offset-4 transition hover:text-accent"
+          >
+            Follow on Instagram →
+          </a>
         </div>
       </section>
 
@@ -355,21 +361,21 @@ export default function Home() {
             autonomous movement. Where this goes next is connecting
             nonlinear, passivity-based control theory to factory
             environments for dexterous manipulation and autonomous movement
-            — through Vision-Language-Action (VLA) models and model-based
+            using Vision-Language-Action (VLA) models and model-based
             control for locomotion, closing the loop from perception and
             language straight into control instead of treating them as
             separate stages.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground">
-            I&apos;m looking for roles in robotics control and simulation —
-            manipulation, humanoid locomotion, and low-level motion control —
+            I&apos;m looking for roles in robotics control and simulation
+            (manipulation, humanoid locomotion, and low-level motion control)
             along with adjacent work in nonlinear and model-predictive control
             and systems engineering.
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
             My interest now is in robotics applications in autonomous
             manipulation for factory-level usage, and tackling the various
-            problems that come with implementing these solutions — spanning
+            problems that come with implementing these solutions, spanning
             humanoid and mobile manipulation robotics, fusion and
             energy-systems control, and precision mechatronics. Open to roles
             across the Netherlands, the wider EU, the UK, and the US,
