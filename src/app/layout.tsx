@@ -16,9 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ammar Ahmed — Control & Robotics Engineer",
+  title: "Ammar Ahmed | Control & Robotics Engineer",
   description:
-    "Control engineer who ships on hardware. Nonlinear control — proofs, not just gains — from Isaac Sim and MuJoCo onto real humanoid robots, for dexterous manipulation. Projects by Ammar Ahmed.",
+    "Control engineer who ships on hardware. Nonlinear control (proofs, not just gains) from Isaac Sim and MuJoCo onto real humanoid robots, for dexterous manipulation. Projects by Ammar Ahmed.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
