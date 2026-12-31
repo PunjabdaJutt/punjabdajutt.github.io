@@ -181,7 +181,7 @@ export const projects: Project[] = [
     title: "Hybrid Control of Language-Driven Dexterous Manipulation (VLA)",
     oneLiner:
       "Hybrid control for the Unitree G1: a Vision-Language-Action (VLA) front end turns a text prompt into a target, and inverse kinematics moves the arms to it. Port-Hamiltonian contact control is the next step. 29/30 first-try placements in MuJoCo.",
-    role: "Research Project",
+    role: "Research Assistant, University of Groningen (ENTEG)",
     dates: "Dec 2026 – Present",
     context: "MuJoCo 3.17 simulation of the Unitree G1 with Inspire hands. The target is the real G1 EDU Ultimate.",
     hero: {
@@ -604,6 +604,7 @@ export type CurrentRole = {
   dates: string;
   detail: string;
   image: MediaBlock;
+  projectSlug?: string;
 };
 
 export const currentRole: CurrentRole = {
@@ -617,6 +618,7 @@ export const currentRole: CurrentRole = {
     src: "/media/photos/enteg-lab-team-g1-tshirt.jpg",
     alt: "Research team at ENTEG, University of Groningen, dressing the Unitree G1 humanoid in a Rijksuniversiteit Groningen t-shirt",
   },
+  projectSlug: "g1-vla-pick-and-place",
 };
 
 export type EducationEntry = {

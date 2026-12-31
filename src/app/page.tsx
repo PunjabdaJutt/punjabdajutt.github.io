@@ -13,6 +13,7 @@ import { HeroTypewriter } from "@/components/HeroTypewriter";
 import {
   currentRole,
   education,
+  getProject,
   person,
   projects,
   skillCategories,
@@ -30,6 +31,9 @@ const icons = {
 
 export default function Home() {
   const [flagship, ...rest] = projects;
+  const roleProject = currentRole.projectSlug
+    ? getProject(currentRole.projectSlug)
+    : undefined;
   const simulationBlock = flagship.approach.find(
     (b) => b.heading === "Simulation",
   );
@@ -199,6 +203,25 @@ export default function Home() {
               <p className="text-base leading-relaxed text-foreground">
                 {currentRole.detail}
               </p>
+              {roleProject && (
+                <div className="mt-6 border-t border-border pt-6">
+                  <p className="font-mono text-xs uppercase tracking-wide text-muted">
+                    Current project
+                  </p>
+                  <h3 className="mt-2 text-lg font-semibold tracking-tight text-foreground">
+                    {roleProject.title}
+                  </h3>
+                  <p className="mt-2 text-base leading-relaxed text-muted">
+                    {roleProject.oneLiner}
+                  </p>
+                  <Link
+                    href={`/projects/${roleProject.slug}`}
+                    className="mt-4 inline-block font-mono text-sm text-accent transition hover:underline"
+                  >
+                    Read the full case study →
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </div>
